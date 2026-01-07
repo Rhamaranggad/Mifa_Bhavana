@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mifa Bhavana | Prenatal Yoga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #fafaf9; color: #44403c; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(231, 229, 228, 0.8); }
+        .btn-primary { background-color: #059669; color: white; }
+        .btn-primary:hover { background-color: #047857; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <nav class="fixed w-full z-50 glass shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                
+                <a href="/" class="text-2xl font-bold text-emerald-600 flex items-center gap-2">
+                    <i class="fa-solid fa-spa"></i> Mifa Bhavana
+                </a>
+                
+                <div class="hidden md:flex gap-8 items-center text-sm font-bold text-stone-600">
+                    <a href="/" class="hover:text-emerald-600 transition">Beranda</a>
+                    <a href="/education" class="hover:text-emerald-600 transition">Edukasi</a>
+                    <a href="/schedule" class="hover:text-emerald-600 transition">Jadwal Kelas</a>
+                    
+                    {% if current_user.is_authenticated %}
+                        
+                        {% if current_user.role == 'admin' %}
+                            <a href="/admin" class="px-4 py-2 bg-stone-800 text-white rounded-lg hover:bg-black transition flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-gauge-high"></i> Ruang Kendali
+                            </a>
+                        {% else %}
+                            <a href="/dashboard" class="hover:text-emerald-600 transition flex items-center gap-1">
+                                <i class="fa-solid fa-ticket"></i> Tiket Saya
+                            </a>
+                        {% endif %}
+                        
+                        <div class="h-6 w-px bg-stone-300"></div>
+                        
+                        <a href="/profile" class="flex items-center gap-2 group">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 text-xs font-bold border border-emerald-200 group-hover:bg-emerald-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span class="text-emerald-600 font-bold truncate max-w-[100px] group-hover:text-emerald-800 transition">
+                                {{ current_user.full_name.split(' ')[0] }}
+                            </span>
+                        </a>
+                        
+                        <a href="/logout" class="text-red-400 hover:text-red-500 transition ml-2" title="Keluar">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+
+                    {% else %}
+                        <a href="/login" class="hover:text-emerald-600 transition">Masuk</a>
+                        <a href="/register" class="px-5 py-2.5 btn-primary rounded-full shadow-lg shadow-emerald-500/20 transition transform hover:-translate-y-0.5">Daftar Member</a>
+                    {% endif %}
+                </div>
+
+                <button onclick="toggleMenu()" class="md:hidden text-stone-600 text-2xl focus:outline-none">
+                    <i class="fa-solid fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-stone-100 absolute w-full left-0 shadow-xl">
+            <div class="flex flex-col p-6 space-y-4 font-bold text-stone-600">
+                <a href="/" class="block hover:text-emerald-600">Beranda</a>
+                <a href="/education" class="block hover:text-emerald-600">Edukasi</a>
+                <a href="/schedule" class="block hover:text-emerald-600">Jadwal Kelas</a>
+                <hr class="border-stone-100">
+                
+                {% if current_user.is_authenticated %}
+                    
+                    {% if current_user.role == 'admin' %}
+                        <a href="/admin" class="block text-stone-800 bg-stone-100 px-4 py-2 rounded-lg">
+                            <i class="fa-solid fa-gauge-high mr-2"></i> Ruang Kendali
+                        </a>
+                    {% else %}
+                        <a href="/dashboard" class="block hover:text-emerald-600">
+                            <i class="fa-solid fa-ticket mr-2"></i> Tiket Saya
+                        </a>
+                    {% endif %}
+                    
+                    <a href="/profile" class="block hover:text-emerald-600">
+                        <i class="fa-solid fa-user-pen mr-2"></i> Edit Profil
+                    </a>
+                    <a href="/logout" class="block text-red-500">
+                        <i class="fa-solid fa-right-from-bracket mr-2"></i> Keluar
+                    </a>
+
+                {% else %}
+                    <a href="/login" class="block hover:text-emerald-600">Masuk</a>
+                    <a href="/register" class="block text-center py-3 bg-emerald-600 text-white rounded-xl shadow-md">Daftar Member</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-1 pt-20">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="max-w-4xl mx-auto px-6 mt-6">
+                    {% for category, message in messages %}
+                        <div class="p-4 rounded-xl text-center shadow-sm text-sm font-bold {{ 'bg-red-50 text-red-600 border border-red-200' if category == 'error' else 'bg-emerald-50 text-emerald-700 border border-emerald-200' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="bg-white border-t border-stone-200 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <span class="text-xl font-bold text-emerald-600 block mb-2"><i class="fa-solid fa-spa"></i> Mifa Bhavana</span>
+                <p class="text-stone-400 text-sm">Teman setia perjalanan kehamilan Bunda.</p>
+            </div>
+            <div class="text-stone-400 text-sm">
+                &copy; 2025 Mifa Bhavana. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark'); 
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>

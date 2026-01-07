@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen bg-stone-50 py-12">
+    <div class="max-w-4xl mx-auto px-6">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            
+            <div class="flex items-center gap-3 self-start md:self-center">
+                <i class="fa-solid fa-ticket text-3xl text-emerald-600"></i>
+                <h1 class="text-3xl font-bold text-stone-800">Tiket Saya</h1>
+            </div>
+
+            <button onclick="window.location.reload();" class="group px-5 py-2.5 bg-white border border-stone-200 text-stone-600 rounded-full hover:border-emerald-500 hover:text-emerald-600 transition shadow-sm font-bold text-sm flex items-center gap-2 self-end md:self-center">
+                <i class="fa-solid fa-arrows-rotate group-hover:animate-spin"></i> Cek Status Terbaru
+            </button>
+
+        </div>
+
+        {% if not bookings %}
+            <div class="text-center py-20 bg-white rounded-3xl border border-stone-100 shadow-sm">
+                <div class="w-20 h-20 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6 text-stone-300 text-4xl">
+                    <i class="fa-solid fa-ticket-simple"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-600">Belum ada tiket</h3>
+                <p class="text-stone-400 mb-6">Yuk mulai perjalanan sehat Bunda sekarang!</p>
+                <a href="/schedule" class="px-6 py-2 bg-emerald-600 text-white rounded-full font-bold text-sm">Lihat Jadwal</a>
+            </div>
+        {% else %}
+            
+            <div class="space-y-4">
+                {% for booking in bookings %}
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm hover:shadow-md transition flex flex-col md:flex-row gap-6 items-center">
+                    
+                    <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                        <img src="{{ booking.yoga_class.image_url }}" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="font-bold text-lg text-stone-800">{{ booking.yoga_class.name }}</h3>
+                        <p class="text-stone-500 text-sm mb-2">{{ booking.yoga_class.day }}, {{ booking.yoga_class.time }}</p>
+                        
+                        {% if booking.status == 'Lunas' %}
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">
+                                <i class="fa-solid fa-check mr-1"></i> Lunas
+                            </span>
+                        {% elif booking.status == 'Menunggu Verifikasi Admin' %}
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full animate-pulse">
+                                <i class="fa-solid fa-clock mr-1"></i> Sedang Diverifikasi
+                            </span>
+                        {% elif booking.status == 'Dibatalkan' %}
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">
+                                <i class="fa-solid fa-ban mr-1"></i> Dibatalkan
+                            </span>
+                        {% else %}
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full">
+                                <i class="fa-solid fa-wallet mr-1"></i> Menunggu Pembayaran
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {% if booking.status == 'Lunas' %}
+                            <button class="px-6 py-3 bg-stone-500 text-white font-bold rounded-xl cursor-default opacity-80 shadow-none">
+                                <i class="fa-solid fa-ticket mr-2"></i> Tiket Aktif
+                            </button>
+                        
+                        {% elif booking.status == 'Menunggu Verifikasi Admin' %}
+                            <button class="px-6 py-3 bg-blue-500 text-white font-bold rounded-xl cursor-wait opacity-90 shadow-none">
+                                <i class="fa-solid fa-hourglass-half mr-2"></i> Proses Validasi
+                            </button>
+
+                        {% elif booking.status == 'Dibatalkan' %}
+                            <button class="px-6 py-3 bg-red-100 text-red-400 font-bold rounded-xl cursor-not-allowed">
+                                Tidak Berlaku
+                            </button>
+
+                        {% else %}
+                            <a href="/payment/{{ booking.id }}" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/30 animate-pulse">
+                                Bayar Sekarang
+                            </a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

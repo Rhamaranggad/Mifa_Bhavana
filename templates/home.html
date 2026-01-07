@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-cover bg-[center_30%] bg-no-repeat"
+         style="background-image: url({{ url_for('static', filename='images/hero_bg.jpg') }});">
+         <div class="absolute inset-0 bg-gradient-to-t from-[#fafaf9] via-white/40 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center mt-10">
+        <div class="animate-fade-in-up space-y-8">
+            <span class="inline-block py-2 px-4 rounded-full bg-white/80 backdrop-blur border border-emerald-100 text-emerald-700 text-xs font-bold tracking-widest uppercase shadow-sm">
+                ✨ Premium Home Care Yoga
+            </span>
+            <h1 class="text-5xl md:text-7xl font-bold text-stone-800 leading-tight tracking-tight drop-shadow-sm">
+                Temukan Ketenangan <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">
+                    Di Setiap Napas Bunda
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed font-medium">
+                Layanan yoga prenatal privat & home care yang dirancang khusus untuk kenyamanan dan keselamatan kehamilan Bunda.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center pt-4">
+                <a href="#programs" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-lg shadow-xl shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-1 w-full md:w-auto">
+                    Pilih Kelas
+                </a>
+                <a href="/schedule" class="px-8 py-4 bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 rounded-full font-bold text-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 w-full md:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-emerald-500"></i> Cek Jadwal Lengkap
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white py-24 border-y border-stone-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-stone-800">Kenapa Memilih Mifa Bhavana?</h2>
+            <p class="text-stone-500 mt-4">Kami mengerti setiap kehamilan itu unik dan istimewa.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-12">
+            <div class="text-center space-y-4 p-6 rounded-3xl hover:bg-stone-50 transition duration-300">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 text-2xl"><i class="fa-solid fa-house-chimney-medical"></i></div>
+                <h3 class="text-xl font-bold text-stone-700">Home Care Service</h3>
+                <p class="text-stone-500 leading-relaxed">Instruktur datang ke rumah. Bunda tidak perlu macet-macetan, cukup siapkan matras di ruang nyaman.</p>
+            </div>
+            <div class="text-center space-y-4 p-6 rounded-3xl hover:bg-stone-50 transition duration-300">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 text-2xl"><i class="fa-solid fa-user-nurse"></i></div>
+                <h3 class="text-xl font-bold text-stone-700">Certified Instructor</h3>
+                <p class="text-stone-500 leading-relaxed">Dilatih khusus untuk menangani prenatal & postnatal yoga dengan standar keamanan medis.</p>
+            </div>
+            <div class="text-center space-y-4 p-6 rounded-3xl hover:bg-stone-50 transition duration-300">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 text-2xl"><i class="fa-solid fa-heart-pulse"></i></div>
+                <h3 class="text-xl font-bold text-stone-700">Personalized Program</h3>
+                <p class="text-stone-500 leading-relaxed">Gerakan disesuaikan dengan keluhan Bunda (Sakit pinggang, sungsang, atau persiapan lahir).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="programs" class="max-w-7xl mx-auto px-6 py-24 scroll-mt-20 overflow-hidden">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div class="max-w-2xl">
+            <span class="text-emerald-600 font-bold tracking-widest uppercase text-xs mb-2 block">Layanan Home Care</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">Program Unggulan Mifa Bhavana</h2>
+            <p class="text-stone-500">Geser untuk melihat detail program yang tersedia.</p>
+        </div>
+        
+        <div class="hidden md:flex gap-3">
+            <button onclick="scrollSlider(-1)" class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition shadow-sm">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button onclick="scrollSlider(1)" class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center text-stone-600 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition shadow-sm">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="classSlider" class="flex overflow-x-auto gap-8 pb-12 snap-x snap-mandatory scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
+        
+        {% for class in classes %}
+        <div class="min-w-[85vw] md:min-w-[380px] group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-stone-100 flex flex-col snap-center h-full transform-gpu hover:-translate-y-2">
+            <div class="h-64 overflow-hidden relative shrink-0">
+                <img src="{{ class.image_url }}" alt="{{ class.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60"></div>
+                
+                {% if loop.index == 1 %}
+                <div class="absolute top-4 right-4 z-10 bg-yellow-400 text-yellow-900 text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">BARU!</div>
+                {% endif %}
+
+                <div class="absolute bottom-4 left-4 text-white">
+                    <span class="text-xs font-bold bg-emerald-500 px-2 py-1 rounded mb-2 inline-block">{{ class.category }}</span>
+                    <h3 class="text-xl font-bold">{{ class.name }}</h3>
+                </div>
+            </div>
+            
+            <div class="p-8 flex flex-col flex-1 bg-white">
+                <p class="text-stone-600 leading-relaxed mb-6 text-sm">
+                    {{ class.description if class.description else 'Segera daftar kelas ini untuk mendapatkan manfaat kesehatan maksimal bagi Bunda dan Janin.' }}
+                </p>
+                
+                <div class="mt-auto">
+                    <a href="/checkout/{{ class.id }}" class="block w-full py-3 bg-stone-100 hover:bg-emerald-600 hover:text-white text-stone-600 rounded-xl text-center font-bold transition">Cek Jadwal Kelas Ini</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    
+    <div class="mt-4 text-center md:hidden">
+        <p class="text-xs text-stone-400 italic flex items-center justify-center gap-2 animate-pulse">
+            <i class="fa-solid fa-arrow-left"></i> Geser untuk lihat lainnya <i class="fa-solid fa-arrow-right"></i>
+        </p>
+    </div>
+</div>
+
+<div class="bg-stone-900 py-24 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-600 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+                <span class="inline-block text-emerald-400 font-bold tracking-widest uppercase text-xs border border-emerald-800 bg-emerald-900/30 px-3 py-1 rounded-full">
+                    Mifa Academy
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold leading-tight">
+                    Pustaka Digital <br> & Panduan Kehamilan.
+                </h2>
+                <p class="text-stone-300 text-lg leading-relaxed">
+                    Akses kumpulan video edukasi yoga dan persiapan persalinan kapan saja. Tonton video dasar secara <b>GRATIS</b>, dan buka akses premium eksklusif setelah Bunda booking kelas.
+                </p>
+                <div class="pt-8">
+                    <a href="/education" class="inline-block px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full transition transform hover:-translate-y-1 w-full md:w-auto shadow-lg shadow-emerald-900/50 border border-emerald-500">
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Nonton Gratis
+                    </a>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <div class="bg-stone-800 p-2 rounded-3xl border border-stone-700 shadow-2xl transform lg:rotate-2 hover:rotate-0 transition duration-500">
+                    <div class="bg-stone-900 rounded-2xl overflow-hidden relative group aspect-video">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/MDlrYbE71ak" title="Latihan Pernafasan Persalinan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-emerald-50 py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-emerald-600 font-bold tracking-widest uppercase text-xs mb-2 block">Happy Moms Stories</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800">Kata Mereka Tentang Mifa Bhavana</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-100 relative">
+                <i class="fa-solid fa-quote-left text-4xl text-emerald-100 absolute top-6 left-6"></i>
+                <p class="text-stone-600 leading-relaxed mb-6 relative z-10 pt-4">"Awalnya takut ikut yoga karena hamil pertama. Tapi Bidan Mifa sabar banget ngajarinnya. Alhamdulillah lahirannya lancar."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden"><img src="https://ui-avatars.com/api/?name=Siti+Rahma&background=10b981&color=fff" class="w-full h-full object-cover"></div>
+                    <div><h4 class="font-bold text-stone-800">Bunda Siti Rahma</h4><p class="text-xs text-stone-400">Program Birth Preparation</p></div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-100 relative">
+                <i class="fa-solid fa-quote-left text-4xl text-emerald-100 absolute top-6 left-6"></i>
+                <p class="text-stone-600 leading-relaxed mb-6 relative z-10 pt-4">"Sakit pinggangku berkurang drastis setelah rutin ikut kelas Gentle Yoga. Enaknya lagi instruktur bisa datang ke rumah."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden"><img src="https://ui-avatars.com/api/?name=Dian+Putri&background=10b981&color=fff" class="w-full h-full object-cover"></div>
+                    <div><h4 class="font-bold text-stone-800">Bunda Dian Putri</h4><p class="text-xs text-stone-400">Program Home Care</p></div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-emerald-100 relative">
+                <i class="fa-solid fa-quote-left text-4xl text-emerald-100 absolute top-6 left-6"></i>
+                <p class="text-stone-600 leading-relaxed mb-6 relative z-10 pt-4">"Edukasi tentang menyusui di sesi webinar ngebantu banget pas anakku lahir. Paket lengkap deh pokoknya!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden"><img src="https://ui-avatars.com/api/?name=Rina+Sari&background=10b981&color=fff" class="w-full h-full object-cover"></div>
+                    <div><h4 class="font-bold text-stone-800">Bunda Rina Sari</h4><p class="text-xs text-stone-400">Program Postnatal</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="about" class="bg-white py-24 scroll-mt-20 border-t border-stone-100">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="absolute inset-0 bg-emerald-200 rounded-[3rem] rotate-3 transform"></div>
+                <img src="{{ url_for('static', filename='images/hero_bg.jpg') }}" class="relative rounded-[3rem] shadow-2xl w-full h-96 object-cover object-center transform -rotate-2 hover:rotate-0 transition duration-500">
+            </div>
+            <div class="space-y-6">
+                <span class="text-emerald-600 font-bold tracking-widest uppercase text-xs">Meet Your Instructor</span>
+                <h2 class="text-4xl font-bold text-stone-800">Halo, saya Bidan Mifa.</h2>
+                <p class="text-lg text-stone-600 leading-relaxed">"Saya percaya setiap ibu berhak menjalani kehamilan yang nyaman dan persalinan yang minim trauma."</p>
+                <div class="pt-4 flex gap-4">
+                    <div class="text-center px-4 py-2 bg-white rounded-xl border border-stone-100 shadow-sm"><span class="block font-bold text-2xl text-emerald-600">5+</span><span class="text-xs text-stone-500">Tahun Pengalaman</span></div>
+                    <div class="text-center px-4 py-2 bg-white rounded-xl border border-stone-100 shadow-sm"><span class="block font-bold text-2xl text-emerald-600">Certified</span><span class="text-xs text-stone-500">Prenatal Yoga</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="contact" class="bg-emerald-600 py-24 relative overflow-hidden text-white">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-emerald-900 opacity-20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8 text-center md:text-left">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-emerald-500/50 border border-emerald-400/50 rounded-full text-xs font-bold tracking-widest uppercase mb-4">Hubungi Kami</span>
+                    <h2 class="text-4xl md:text-5xl font-bold leading-tight">Masih Ragu atau <br> Punya Pertanyaan?</h2>
+                </div>
+                <p class="text-emerald-100 text-lg leading-relaxed">Jangan sungkan untuk berkonsultasi dulu mengenai kondisi kehamilan Bunda.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="https://wa.me/6281234567890" target="_blank" class="px-8 py-4 bg-white text-emerald-700 font-bold rounded-full shadow-xl hover:bg-emerald-50 transition transform hover:-translate-y-1 flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-2xl"></i> Chat Bidan Mifa</a>
+                    <a href="mailto:halo@mifabhavana.com" class="px-8 py-4 bg-emerald-700 text-white font-bold rounded-full border border-emerald-600 hover:bg-emerald-800 transition transform hover:-translate-y-1 flex items-center justify-center gap-2"><i class="fa-regular fa-envelope"></i> Kirim Email</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-emerald-700/50 p-6 rounded-3xl border border-emerald-500/30 backdrop-blur-sm hover:bg-emerald-700 transition duration-300">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-emerald-600 text-lg mb-4"><i class="fa-solid fa-location-dot"></i></div>
+                    <h4 class="font-bold text-lg mb-1">Base Studio</h4><p class="text-emerald-100 text-sm">Surakarta, Jawa Tengah</p>
+                </div>
+                <div class="bg-emerald-700/50 p-6 rounded-3xl border border-emerald-500/30 backdrop-blur-sm hover:bg-emerald-700 transition duration-300">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-emerald-600 text-lg mb-4"><i class="fa-solid fa-clock"></i></div>
+                    <h4 class="font-bold text-lg mb-1">Jam Operasional</h4><p class="text-emerald-100 text-sm">Senin - Sabtu<br>08.00 - 17.00 WIB</p>
+                </div>
+                <div class="bg-emerald-700/50 p-6 rounded-3xl border border-emerald-500/30 backdrop-blur-sm hover:bg-emerald-700 transition duration-300 sm:col-span-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-emerald-600 text-lg"><i class="fa-brands fa-instagram"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Ikuti Aktivitas Kami</h4>
+                                <p class="text-emerald-100 text-sm">@mifa.bhavana</p>
+                            </div>
+                        </div>
+                        <a href="https://instagram.com/mifa.bhavana" target="_blank" class="w-10 h-10 rounded-full border border-emerald-400 flex items-center justify-center hover:bg-white hover:text-emerald-600 transition">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Sembunyikan Scrollbar default biar rapi */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    html { scroll-behavior: smooth; }
+</style>
+
+<script>
+    // Script buat tombol navigasi slider
+    function scrollSlider(direction) {
+        const container = document.getElementById('classSlider');
+        const scrollAmount = 400; // Jarak scroll
+        container.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+{% endblock %}

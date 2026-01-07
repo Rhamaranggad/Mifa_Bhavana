@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen bg-stone-50 py-12">
+    
+    <div class="max-w-6xl mx-auto px-6 mb-8 pt-6">
+        <h1 class="text-3xl md:text-4xl font-bold text-stone-800 mb-2">Jadwal Kelas Yoga</h1>
+        <p class="text-stone-500">Temukan kelas yang tepat untuk kebutuhan kehamilan Bunda.</p>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 mb-10 sticky top-24 z-30">
+        <div class="bg-white p-4 rounded-2xl shadow-lg border border-stone-100 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <div class="flex flex-wrap gap-2 justify-center md:justify-start w-full md:w-auto" id="categoryFilters">
+                <button onclick="setFilter('all')" class="filter-btn active px-5 py-2 rounded-full text-sm font-bold border transition bg-emerald-600 text-white border-emerald-600 shadow-md">
+                    Semua
+                </button>
+                <button onclick="setFilter('Trimester 1-2')" class="filter-btn px-5 py-2 rounded-full text-sm font-bold border border-stone-200 text-stone-500 bg-white hover:border-emerald-500 hover:text-emerald-600 transition">
+                    Trimester 1-2
+                </button>
+                <button onclick="setFilter('Trimester 3')" class="filter-btn px-5 py-2 rounded-full text-sm font-bold border border-stone-200 text-stone-500 bg-white hover:border-emerald-500 hover:text-emerald-600 transition">
+                    Trimester 3
+                </button>
+                <button onclick="setFilter('Pasca Lahir')" class="filter-btn px-5 py-2 rounded-full text-sm font-bold border border-stone-200 text-stone-500 bg-white hover:border-emerald-500 hover:text-emerald-600 transition">
+                    Pasca Lahir
+                </button>
+            </div>
+
+            <div class="w-full md:w-auto border-t md:border-t-0 md:border-l border-stone-100 pt-4 md:pt-0 md:pl-4">
+                <div class="flex items-center gap-3 bg-stone-50 px-4 py-2 rounded-xl border border-stone-200">
+                    <i class="fa-regular fa-calendar text-emerald-600"></i>
+                    <input type="date" id="dateInput" class="bg-transparent text-sm font-bold text-stone-700 focus:outline-none cursor-pointer">
+                    <button onclick="resetDate()" id="resetDateBtn" class="hidden text-xs text-red-400 hover:text-red-600 font-bold ml-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <p id="filterInfo" class="text-center md:text-left mt-4 text-emerald-600 text-sm font-bold hidden">
+            Menampilkan hasil untuk: <span id="infoText">...</span>
+        </p>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pb-24">
+        
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="w-24 h-24 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6 text-stone-300 text-4xl">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="text-xl font-bold text-stone-600">Tidak Ada Kelas Ditemukan</h3>
+            <p class="text-stone-400 max-w-md mx-auto mt-2">Coba ganti filter kategori atau pilih tanggal lain ya, Bun.</p>
+            <button onclick="resetAll()" class="mt-6 px-6 py-2 bg-emerald-100 text-emerald-700 font-bold rounded-full hover:bg-emerald-200 transition">
+                Tampilkan Semua
+            </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6" id="scheduleGrid">
+            {% for day, classes in schedule.items() %}
+                {% for class in classes %}
+                <div class="schedule-card group bg-white rounded-3xl p-6 border border-stone-100 shadow-sm hover:shadow-lg transition-all duration-300"
+                     data-category="{{ class.category }}"
+                     data-day="{{ day }}"> <div class="flex justify-between items-start mb-6">
+                        <span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider rounded-lg border border-emerald-100">
+                            {{ class.category }}
+                        </span>
+                        <span class="flex items-center gap-1.5 text-stone-400 text-sm font-bold">
+                            <i class="fa-regular fa-calendar"></i> {{ day }}
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <div class="text-center min-w-[90px] p-4 bg-stone-900 rounded-2xl text-white shadow-lg shadow-stone-200">
+                            <span class="block text-2xl font-bold">{{ class.time.split(' ')[0] }}</span>
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase">WIB</span>
+                        </div>
+
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-800 leading-tight mb-1 group-hover:text-emerald-600 transition">{{ class.name }}</h3>
+                            <p class="text-stone-500 text-sm">Investasi: <span class="font-bold text-emerald-600">Rp {{ "{:,.0f}".format(class.price).replace(',', '.') }}</span></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-stone-100 flex justify-between items-center">
+                        <div class="text-xs text-stone-400">
+                            <i class="fa-solid fa-user-check mr-1"></i> Slot Terbatas
+                        </div>
+                        {% if current_user.is_authenticated %}
+                            <a href="/checkout/{{ class.id }}" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition shadow-lg shadow-emerald-500/20 transform hover:-translate-y-0.5">
+                                Booking
+                            </a>
+                        {% else %}
+                            <a href="/login" class="px-6 py-2 bg-stone-100 hover:bg-stone-200 text-stone-600 rounded-xl text-sm font-bold transition">
+                                Masuk
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    // Variable Global
+    let currentCategory = 'all';
+    let currentDateDay = null; // Isinya nanti "Senin", "Selasa", dll.
+
+    const cards = document.querySelectorAll('.schedule-card');
+    const emptyState = document.getElementById('emptyState');
+    const resetDateBtn = document.getElementById('resetDateBtn');
+    const infoText = document.getElementById('infoText');
+    const filterInfo = document.getElementById('filterInfo');
+
+    // Map Angka Hari (JS) ke Nama Hari (Indo)
+    const dayMap = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+    // 1. FUNGSI FILTER UTAMA
+    function applyFilters() {
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            const cardDay = card.getAttribute('data-day');
+
+            // Cek Kategori (Cocok atau All?)
+            const categoryMatch = (currentCategory === 'all') || (cardCategory === currentCategory);
+            
+            // Cek Tanggal (Kosong atau Cocok Harinya?)
+            const dateMatch = (currentDateDay === null) || (cardDay === currentDateDay);
+
+            // Tampilkan jika KEDUANYA cocok
+            if (categoryMatch && dateMatch) {
+                card.style.display = 'block';
+                // Tambah animasi dikit biar smooth
+                card.style.opacity = '0';
+                setTimeout(() => card.style.opacity = '1', 50);
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Tampilkan Empty State jika tidak ada hasil
+        if (visibleCount === 0) {
+            emptyState.classList.remove('hidden');
+        } else {
+            emptyState.classList.add('hidden');
+        }
+
+        updateInfoText();
+    }
+
+    // 2. FUNGSI KLIK TOMBOL KATEGORI
+    function setFilter(category) {
+        currentCategory = category;
+        
+        // Update Style Tombol (Active State)
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            if (btn.textContent.trim() === category || (category === 'all' && btn.textContent.trim() === 'Semua')) {
+                // Style Active
+                btn.className = "filter-btn active px-5 py-2 rounded-full text-sm font-bold border transition bg-emerald-600 text-white border-emerald-600 shadow-md";
+            } else {
+                // Style Inactive
+                btn.className = "filter-btn px-5 py-2 rounded-full text-sm font-bold border border-stone-200 text-stone-500 bg-white hover:border-emerald-500 hover:text-emerald-600 transition";
+            }
+        });
+
+        applyFilters();
+    }
+
+    // 3. EVENT LISTENER TANGGAL
+    document.getElementById('dateInput').addEventListener('change', function(e) {
+        if (e.target.value) {
+            const date = new Date(e.target.value);
+            const dayIndex = date.getDay();
+            currentDateDay = dayMap[dayIndex]; // Ubah tanggal jadi "Senin", dll.
+            resetDateBtn.classList.remove('hidden');
+        } else {
+            currentDateDay = null;
+            resetDateBtn.classList.add('hidden');
+        }
+        applyFilters();
+    });
+
+    // 4. RESET FUNCTIONS
+    function resetDate() {
+        document.getElementById('dateInput').value = '';
+        currentDateDay = null;
+        resetDateBtn.classList.add('hidden');
+        applyFilters();
+    }
+
+    function resetAll() {
+        setFilter('all');
+        resetDate();
+    }
+
+    // 5. UPDATE TEXT INFO
+    function updateInfoText() {
+        if (currentCategory === 'all' && currentDateDay === null) {
+            filterInfo.classList.add('hidden');
+            return;
+        }
+
+        filterInfo.classList.remove('hidden');
+        let text = "";
+        
+        if (currentCategory !== 'all') text += `Kategori <u>${currentCategory}</u>`;
+        if (currentCategory !== 'all' && currentDateDay !== null) text += " & ";
+        if (currentDateDay !== null) text += `Hari <u>${currentDateDay}</u>`;
+
+        infoText.innerHTML = text;
+    }
+
+    // Jalankan sekali di awal
+    applyFilters();
+</script>
+{% endblock %}

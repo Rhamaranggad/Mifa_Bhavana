@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen bg-stone-50 py-12">
+    
+    <div class="max-w-6xl mx-auto px-6 mb-12 pt-6 text-center">
+        <span class="text-emerald-600 font-bold tracking-widest uppercase text-xs mb-2 block">Mifa Academy</span>
+        <h1 class="text-4xl font-bold text-stone-800 mb-4">Pustaka Edukasi Bunda</h1>
+        <p class="text-stone-500 max-w-2xl mx-auto">
+            Kumpulan video panduan yoga dan tips kehamilan. <br>
+            <span class="text-emerald-600 font-bold">Booking kelas sekali, dapatkan akses video premium seumur hidup!</span>
+        </p>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pb-24 space-y-16">
+        
+        <div>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                    <i class="fa-solid fa-unlock"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-stone-800">Modul Perkenalan (Gratis)</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for video in videos if not video.is_premium %}
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition group">
+                    <div class="aspect-video bg-black">
+                        <iframe src="{{ video.video_url }}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-stone-800 mb-2">{{ video.title }}</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">{{ video.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-stone-800">Materi Eksklusif Member</h2>
+                    <p class="text-sm text-stone-500">Khusus Bunda yang sudah mengambil paket kelas.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for video in videos if video.is_premium %}
+                
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition relative border border-stone-100">
+                    
+                    {% if is_client %}
+                        <div class="aspect-video bg-black">
+                            <iframe src="{{ video.video_url }}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    {% else %}
+                        <div class="aspect-video relative">
+                            <img src="{{ video.thumbnail_url }}" class="w-full h-full object-cover blur-sm">
+                            <div class="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-center p-6">
+                                <i class="fa-solid fa-lock text-3xl text-white mb-3"></i>
+                                <h4 class="text-white font-bold">Konten Terkunci</h4>
+                                <p class="text-white/80 text-xs mb-4">Booking kelas dulu untuk akses video ini.</p>
+                                <a href="/schedule" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-full hover:bg-emerald-700 transition">
+                                    Booking Sekarang
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-stone-800">{{ video.title }}</h3>
+                            <span class="px-2 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded uppercase">Premium</span>
+                        </div>
+                        <p class="text-stone-500 text-sm leading-relaxed">{{ video.description }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
